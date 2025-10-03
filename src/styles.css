@@ -26,6 +26,19 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  position: relative;
+}
+
+.desk::before {
+  /* room vignette and dust */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 40%) top/100% 100% no-repeat,
+    radial-gradient(120% 120% at 0% 100%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 40%) left/100% 100% no-repeat,
+    radial-gradient(120% 120% at 100% 100%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 40%) right/100% 100% no-repeat;
 }
 
 .folder {
@@ -52,6 +65,19 @@ body {
   border-top-right-radius: 6px;
 }
 
+.folder::after {
+  /* smudges and edge wear */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(180px 40px at 20% 0%, rgba(0,0,0,0.15), rgba(0,0,0,0) 70%) no-repeat,
+    radial-gradient(220px 60px at 80% 0%, rgba(0,0,0,0.12), rgba(0,0,0,0) 70%) no-repeat,
+    radial-gradient(40px 20px at 8% 10%, rgba(0,0,0,0.06), rgba(0,0,0,0) 60%) no-repeat;
+  filter: blur(0.2px);
+}
+
 .folder-tab-label {
   position: absolute;
   top: -18px;
@@ -67,11 +93,41 @@ body {
 
 .paper {
   margin: 24px;
-  background: var(--paper);
+  background:
+    /* light paper grain */
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.02) 0, rgba(0,0,0,0.02) 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.01) 0, rgba(0,0,0,0.01) 1px, rgba(255,255,255,0.01) 1px, rgba(255,255,255,0.01) 3px),
+    var(--paper);
   border-radius: 6px;
   border: 1px solid #e0d8c6;
   box-shadow: 0 3px 0 rgba(0,0,0,0.08);
   padding: 28px 24px;
+}
+
+.paper::before {
+  /* torn edge shadow at the top */
+  content: "";
+  position: absolute;
+  height: 10px;
+  left: 30px;
+  right: 30px;
+  top: 22px;
+  background: radial-gradient(12px 6px at 0 50%, rgba(0,0,0,0.08), rgba(0,0,0,0) 70%),
+              radial-gradient(12px 6px at 100% 50%, rgba(0,0,0,0.08), rgba(0,0,0,0) 70%);
+  pointer-events: none;
+}
+
+.paper::after {
+  /* coffee stains and grime */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120px 80px at 18% 26%, rgba(120,72,24,0.15) 10%, rgba(120,72,24,0.05) 35%, rgba(120,72,24,0.0) 60%) no-repeat,
+    radial-gradient(90px 60px at 70% 58%, rgba(120,72,24,0.12) 10%, rgba(120,72,24,0.04) 35%, rgba(120,72,24,0.0) 60%) no-repeat,
+    radial-gradient(220px 140px at 85% 20%, rgba(0,0,0,0.05), rgba(0,0,0,0) 60%) no-repeat;
+  mix-blend-mode: multiply;
 }
 
 .typewritten {
@@ -153,6 +209,18 @@ body {
   background: rgba(255,255,255,0.6);
   padding: 2px 6px;
   transform: rotate(-8deg);
+}
+
+.photo::before {
+  /* scratches */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(145deg, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 6px),
+    repeating-linear-gradient(25deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 1px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 7px);
+  mix-blend-mode: overlay;
 }
 
 .footer-note {
