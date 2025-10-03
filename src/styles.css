@@ -91,6 +91,39 @@ body {
   color: #3a341f;
 }
 
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px 0 16px;
+}
+
+.tab {
+  background: linear-gradient(180deg, #efdeb2, #e3cf9d);
+  color: #3a341f;
+  border: 1px solid var(--folder-edge);
+  border-bottom: none;
+  padding: 8px 12px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset;
+}
+
+.tab.active {
+  background: linear-gradient(180deg, #f3e3b9, #e8d6a7);
+  position: relative;
+}
+
+.tab:not(.active) {
+  opacity: 0.8;
+  filter: saturate(0.9);
+}
+
+.tab:focus { outline: 2px dashed rgba(58,52,31,0.6); outline-offset: 2px; }
+
 .paper {
   margin: 24px;
   background:
