@@ -29,16 +29,18 @@ export function App(): JSX.Element {
     <div className="desk">
       <div className="folder">
         <div className="folder-tab-label typewritten">Case File</div>
-        <div className="tabs">
-          {(['Investigate','Map','Notes','System'] as const).map((tab) => (
-            <button
-              key={tab}
-              className={`tab ${activeTab === tab ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab)}
-            >
-              {tab}
-            </button>
-          ))}
+        <div className="folder-header">
+          <div className="tabs">
+            {(['Investigate','Map','Notes','System'] as const).map((tab) => (
+              <button
+                key={tab}
+                className={`tab ${activeTab === tab ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="paper typewritten">
           <h1 className="case-title">Cold Case<span className="badge">OPEN</span></h1>

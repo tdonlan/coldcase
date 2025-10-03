@@ -48,6 +48,9 @@ body {
   border-radius: 8px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.45), inset 0 0 0.5px rgba(255,255,255,0.35);
   width: min(800px, 92vw);
+  height: min(1000px, 92vh);
+  display: flex;
+  flex-direction: column;
 }
 
 .folder::before {
@@ -76,6 +79,10 @@ body {
     radial-gradient(220px 60px at 80% 0%, rgba(0,0,0,0.12), rgba(0,0,0,0) 70%) no-repeat,
     radial-gradient(40px 20px at 8% 10%, rgba(0,0,0,0.06), rgba(0,0,0,0) 60%) no-repeat;
   filter: blur(0.2px);
+}
+
+.folder-header {
+  padding-top: 6px;
 }
 
 .folder-tab-label {
@@ -135,6 +142,9 @@ body {
   border: 1px solid #e0d8c6;
   box-shadow: 0 3px 0 rgba(0,0,0,0.08);
   padding: 28px 24px;
+  position: relative;
+  flex: 1;
+  overflow: auto;
 }
 
 .paper::before {
