@@ -151,7 +151,8 @@ export function App(): JSX.Element {
                   const currentLoc = normalize(location)
                   const text = normalize(entryText)
                   const matched = INVESTIGATION_STEPS.find((s) => normalize(s.location) === currentLoc && text.includes(normalize(s.keyword)))
-                  if (matched && !checkpoints.includes(matched.step)) {
+                  const nextRequired = (checkpoints.length ? Math.max(...checkpoints) + 1 : 1)
+                  if (matched && matched.step === nextRequired && !checkpoints.includes(matched.step)) {
                     setNotes((prev) => [...prev, matched.notes])
                     setCheckpoints((prev) => [...prev, matched.step])
                     setShowClueToast(true)
