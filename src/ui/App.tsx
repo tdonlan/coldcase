@@ -52,6 +52,8 @@ export function App(): JSX.Element {
     }
   })
   const [entryText, setEntryText] = useState<string>("")
+  const [showClueToast, setShowClueToast] = useState<boolean>(false)
+  const [failureMessage, setFailureMessage] = useState<string>("")
   const [notes, setNotes] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(NOTES_KEY)
@@ -152,6 +154,12 @@ export function App(): JSX.Element {
                   if (matched && !checkpoints.includes(matched.step)) {
                     setNotes((prev) => [...prev, matched.notes])
                     setCheckpoints((prev) => [...prev, matched.step])
+                    setShowClueToast(true)
+                    setFailureMessage("")
+                    window.setTimeout(() => setShowClueToast(false), 1500)
+                  } else {
+                    setFailureMessage('you found nothing.')
+                    window.setTimeout(() => setFailureMessage("") , 2000)
                   }
                   setEntryText("")
                 }}
@@ -165,6 +173,12 @@ export function App(): JSX.Element {
                 />
                 <button className="btn" type="submit">Add</button>
               </form>
+              {showClueToast && (
+                <div className="toast" role="status" aria-live="polite">Clue Found!</div>
+              )}
+              {failureMessage && (
+                <div className="hint" aria-live="polite">{failureMessage}</div>
+              )}
             </div>
           )}
 
