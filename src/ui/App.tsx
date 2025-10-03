@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'coldcase:counter'
+const LOCATION_KEY = 'coldcase:location'
+
+const LOCATION_DESCRIPTIONS: Record<string, string> = {
+  'Old Farmhouse': 'Abandoned property on the outskirts. Windows boarded. Reports of lights at night.',
+  'Cemetary': 'Old cemetery with weathered headstones. Groundskeeper reports recent disturbances.',
+  'Couty Jail': 'Local detention facility. Access restricted; visitor logs available by request.',
+  'Quary': 'Flooded rock quarry. Steep cliffs, limited access points, rumors of midnight activity.'
+}
 
 function loadInitialCount(): number {
   try {
@@ -16,6 +24,15 @@ function loadInitialCount(): number {
 export function App(): JSX.Element {
   const [count, setCount] = useState<number>(() => loadInitialCount())
   const [activeTab, setActiveTab] = useState<'Investigate' | 'Map' | 'Notes' | 'System'>('Investigate')
+  const [location, setLocation] = useState<string | null>(() => {
+    try {
+      const raw = localStorage.getItem(LOCATION_KEY)
+      return raw ? String(JSON.parse(raw)) : null
+    } catch {
+      return null
+    }
+  })
+  const [entryText, setEntryText] = useState<string>("")
 
   useEffect(() => {
     try {
@@ -24,6 +41,18 @@ export function App(): JSX.Element {
       // ignore storage errors
     }
   }, [count])
+
+  useEffect(() => {
+    try {
+      if (location == null) {
+        localStorage.removeItem(LOCATION_KEY)
+      } else {
+        localStorage.setItem(LOCATION_KEY, JSON.stringify(location))
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [location])
 
   return (
     <div className="desk">
@@ -47,17 +76,53 @@ export function App(): JSX.Element {
           <p className="subtitle">Federal Bureau of Investigation — Special Case Unit</p>
 
           {activeTab === 'Investigate' && (
-            <>
-              <div className="photo-strip" aria-label="Evidence photographs">
-                <div className="photo" />
-                <div className="photo" />
-                <div className="photo" />
+            <div className="investigate">
+              <div>
+                <div className="label">Location</div>
+                <div className="value">{location ?? '—'}</div>
               </div>
-            </>
+              <div>
+                <div className="label">Description</div>
+                <div className="value">
+                  {location ? (LOCATION_DESCRIPTIONS[location] ?? 'No description available.') : 'Select a location on the Map tab.'}
+                </div>
+              </div>
+              <div>
+                <div className="label">Photograph</div>
+                <div className="photo-large" />
+              </div>
+              <form
+                className="entry-bar"
+                onSubmit={(e) => { e.preventDefault(); setEntryText("") }}
+              >
+                <input
+                  className="entry-input"
+                  type="text"
+                  placeholder="Type observations or notes…"
+                  value={entryText}
+                  onChange={(e) => setEntryText(e.target.value)}
+                />
+                <button className="btn" type="submit">Add</button>
+              </form>
+            </div>
           )}
 
           {activeTab === 'Map' && (
-            <p>City map view is under construction. Mark locations and paths here.</p>
+            <div className="map">
+              <div className="map-grid" />
+              <button className={`poi ${location === 'Old Farmhouse' ? 'selected' : ''}`} style={{ left: '12%', top: '18%' }} onClick={() => setLocation('Old Farmhouse')}>
+                Old Farmhouse
+              </button>
+              <button className={`poi ${location === 'Cemetary' ? 'selected' : ''}`} style={{ left: '68%', top: '24%' }} onClick={() => setLocation('Cemetary')}>
+                Cemetary
+              </button>
+              <button className={`poi ${location === 'Couty Jail' ? 'selected' : ''}`} style={{ left: '28%', top: '68%' }} onClick={() => setLocation('Couty Jail')}>
+                Couty Jail
+              </button>
+              <button className={`poi ${location === 'Quary' ? 'selected' : ''}`} style={{ left: '74%', top: '72%' }} onClick={() => setLocation('Quary')}>
+                Quary
+              </button>
+            </div>
           )}
 
           {activeTab === 'Notes' && (
