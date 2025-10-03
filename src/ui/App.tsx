@@ -25,49 +25,24 @@ export function App(): JSX.Element {
   }, [count])
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: '#0b1020',
-      color: '#e6e9ef',
-      fontFamily: 'Inter, system-ui, Avenir, Helvetica, Arial, sans-serif'
-    }}>
-      <div style={{ textAlign: 'center' }}>
-        <h1 style={{ marginBottom: 16, letterSpacing: 1 }}>Cold Case</h1>
-        <div style={{ fontSize: 14, opacity: 0.8, marginBottom: 12 }}>Clues found: {count}</div>
-        <button
-          onClick={() => setCount((c) => c + 1)}
-          style={{
-            background: '#2b59c3',
-            color: '#fff',
-            border: 'none',
-            padding: '10px 16px',
-            borderRadius: 8,
-            cursor: 'pointer',
-            fontWeight: 600,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.25)'
-          }}
-        >
-          Add Clue
-        </button>
-        <button
-          onClick={() => setCount(0)}
-          style={{
-            background: '#3a3f58',
-            color: '#fff',
-            border: 'none',
-            padding: '10px 16px',
-            borderRadius: 8,
-            cursor: 'pointer',
-            fontWeight: 600,
-            marginLeft: 10,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.25)'
-          }}
-        >
-          Reset
-        </button>
+    <div className="desk">
+      <div className="folder">
+        <div className="folder-tab-label typewritten">Case File</div>
+        <div className="paper typewritten">
+          <h1 className="case-title">Cold Case<span className="badge">OPEN</span></h1>
+          <p className="subtitle">Federal Bureau of Investigation — Special Case Unit</p>
+          <p>Clues found: {count}</p>
+          <div className="controls">
+            <button className="btn" onClick={() => setCount((c) => c + 1)}>Add Clue</button>
+            <button className="btn" onClick={() => setCount(0)}>Reset</button>
+          </div>
+          <div className="photo-strip" aria-label="Evidence photographs">
+            <div className="photo" />
+            <div className="photo" />
+            <div className="photo" />
+          </div>
+          <div className="footer-note">Property of the Bureau. Unauthorized duplication prohibited.</div>
+        </div>
       </div>
     </div>
   )
