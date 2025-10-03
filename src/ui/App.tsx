@@ -2,12 +2,31 @@ import React, { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'coldcase:counter'
 const LOCATION_KEY = 'coldcase:location'
+const NOTES_KEY = 'coldcase:notes'
+const CHECKPOINTS_KEY = 'coldcase:checkpoints'
 
 const LOCATION_DESCRIPTIONS: Record<string, string> = {
   'Old Farmhouse': 'Abandoned property on the outskirts. Windows boarded. Reports of lights at night.',
   'Cemetary': 'Old cemetery with weathered headstones. Groundskeeper reports recent disturbances.',
   'Couty Jail': 'Local detention facility. Access restricted; visitor logs available by request.',
   'Quary': 'Flooded rock quarry. Steep cliffs, limited access points, rumors of midnight activity.'
+}
+
+type InvestigationStep = {
+  step: number
+  location: string
+  keyword: string
+  notes: string
+}
+
+const INVESTIGATION_STEPS: InvestigationStep[] = [
+  { step: 1, location: 'cemetary', keyword: 'grave', notes: 'you find an old horshoe' },
+  { step: 2, location: 'old farmhouse', keyword: 'cellar', notes: 'in the cellar, you find a moldy old journal.  it has records of shipments of stone, and talks about a hidden tunnel' },
+  { step: 3, location: 'quary', keyword: 'tunnel', notes: 'You find a hidden tunnel that has been burried beneath rubble.  inside are the remains of the bandits, with their stolen money. Mystery solved.' },
+]
+
+function normalize(value: string | null | undefined): string {
+  return (value ?? '').toLowerCase().trim()
 }
 
 function loadInitialCount(): number {
@@ -33,6 +52,22 @@ export function App(): JSX.Element {
     }
   })
   const [entryText, setEntryText] = useState<string>("")
+  const [notes, setNotes] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(NOTES_KEY)
+      return raw ? (JSON.parse(raw) as string[]) : []
+    } catch {
+      return []
+    }
+  })
+  const [checkpoints, setCheckpoints] = useState<number[]>(() => {
+    try {
+      const raw = localStorage.getItem(CHECKPOINTS_KEY)
+      return raw ? (JSON.parse(raw) as number[]) : []
+    } catch {
+      return []
+    }
+  })
 
   useEffect(() => {
     try {
@@ -53,6 +88,22 @@ export function App(): JSX.Element {
       // ignore storage errors
     }
   }, [location])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes))
+    } catch {
+      // ignore storage errors
+    }
+  }, [notes])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHECKPOINTS_KEY, JSON.stringify(checkpoints))
+    } catch {
+      // ignore storage errors
+    }
+  }, [checkpoints])
 
   return (
     <div className="desk">
@@ -93,7 +144,17 @@ export function App(): JSX.Element {
               </div>
               <form
                 className="entry-bar"
-                onSubmit={(e) => { e.preventDefault(); setEntryText("") }}
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const currentLoc = normalize(location)
+                  const text = normalize(entryText)
+                  const matched = INVESTIGATION_STEPS.find((s) => normalize(s.location) === currentLoc && text.includes(normalize(s.keyword)))
+                  if (matched && !checkpoints.includes(matched.step)) {
+                    setNotes((prev) => [...prev, matched.notes])
+                    setCheckpoints((prev) => [...prev, matched.step])
+                  }
+                  setEntryText("")
+                }}
               >
                 <input
                   className="entry-input"
@@ -126,7 +187,17 @@ export function App(): JSX.Element {
           )}
 
           {activeTab === 'Notes' && (
-            <p>Scratchpad for suspects, timelines, and connections.</p>
+            <div>
+              {notes.length === 0 ? (
+                <p>No notes yet. Enter keywords on the Investigate tab to uncover clues.</p>
+              ) : (
+                <ul>
+                  {notes.map((n, i) => (
+                    <li key={i}>{n}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
 
           {activeTab === 'System' && (
@@ -135,7 +206,7 @@ export function App(): JSX.Element {
               <p>Clues found: {count}</p>
               <div className="controls">
                 <button className="btn" onClick={() => setCount((c) => c + 1)}>Add Clue</button>
-                <button className="btn" onClick={() => setCount(0)}>Reset</button>
+                <button className="btn" onClick={() => { setCount(0); setNotes([]); setCheckpoints([]); }}>Reset</button>
               </div>
             </>
           )}
